@@ -41,3 +41,13 @@ All notable changes to this project will be documented in this file.
 ## [1.4.9] - 2021-10-05
 ### Added
  - Added fix to handle ERROR message for lbvs added by CIC.
+
+## [1.8.1] - 2026-12-04
+### Added
+ - Credential files are waited for at start-up (`NS_CREDENTIALS_WAIT_TIMEOUT`, default 120 s) and re-read before each login.
+ - New metric `citrixadc_tls_trust_anchor` (pinned, system or system_fallback).
+ - NITRO logout after a failed scrape and on SIGTERM (`NS_NITRO_LOGOUT`).
+ - Unknown config-file settings are ignored with a warning.
+### BugFixes
+ - Credential files are read again on rotation, not only at start-up.
+ - `--k8sCICprefix` accepts only ASCII letters and digits (exit code 3 otherwise).
